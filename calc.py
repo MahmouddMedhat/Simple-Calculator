@@ -1,13 +1,24 @@
+#showing last result that have been saved
+file = open("history.txt", "r")
+print("last answer = "+file.read())
 
+#operations function (scanning the 2 vales, scan the operation required and saving the result to txt file)
 def operations():
     x = ""
-    while not x.isnumeric():
+    while not (x.isnumeric()  or x == "ans"):
         x = input("Enter the first number:")
-    x = int(x)
+    if x == "ans":
+                file = open("history.txt", "r")
+                x = file.read()      
+        
+    x = float(x)
     y = ""
-    while not y.isnumeric():
+    while not (y.isnumeric() or y == "ans"):
         y = input("Enter the second number:")
-    y = int(y)
+    if y == "ans":
+                    file = open("history.txt", "r")
+                    y = file.read()    
+    y = float(y)
     operation = ""
     while operation not in ("+", "-", "*", "/", "^"):
         operation = input("Enter the operation (+, -, *, /, ^): ")
@@ -44,7 +55,7 @@ def operations():
 
 operations()
 
-
+#using prog multiple times within the same run
 def cont():
 
     while True:
